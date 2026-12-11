@@ -39,6 +39,9 @@ RUN pnpm build
 # ============================================================
 FROM helsinki.azurecr.io/ubi10/nginx-126-spa-standard AS production
 
+ARG REACT_APP_SENTRY_RELEASE
+ENV APP_RELEASE=${REACT_APP_SENTRY_RELEASE:-""}
+
 # Copy static build
 COPY --from=staticbuilder /app/dist /usr/share/nginx/html
 
